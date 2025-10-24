@@ -74,9 +74,6 @@ def _get_data(reporter, partner, product, year, datasource, name_or_id, is_tarif
         order = ['datasource', 'reporter', 'partner', 'product', 'year']
     else:
         order = ['datasource', 'reporter', 'year', 'partner', 'product']
-    for arg in order + list(kwargs.keys()):
-        list_args.append(arg)
-        list_args.append(semicolon_separated_strings(args[arg]))
 
     if ('all' in reporter.lower() and 'all' in partner.lower()) or sum(['all' in args[k] for k in args]) >= 3:
         LOGGER.warning(LIMITATIONS)
